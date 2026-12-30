@@ -1,0 +1,6 @@
+**/target/
+.run/
+.idea/
+.env
+.DS_Store
+*.log

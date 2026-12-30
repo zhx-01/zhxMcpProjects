@@ -1,0 +1,15 @@
+spring:
+  application:
+    name: itdesk-mcp-client
+  config:
+    import: classpath:shared.yml
+server:
+  address: 127.0.0.1
+  port: 8091
+  servlet:
+    session:
+      cookie:
+        # 同一域名不同端口也会共享同名 Cookie。
+        name: DESKSESSION
+desk:
+  app: desk

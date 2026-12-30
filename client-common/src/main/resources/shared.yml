@@ -1,0 +1,25 @@
+desk:
+  url: ${TICKET_URL:http://127.0.0.1:8090}
+  cloud: ${USE_DEEPSEEK:false}
+spring:
+  ai:
+    mcp:
+      client:
+        # 按当前登录者创建带凭证的独立连接，避免全局连接混用身份。
+        enabled: false
+    model:
+      chat: deepseek
+    deepseek:
+      api-key: ${DEEPSEEK_API_KEY:disabled}
+      chat:
+        base-url: ${DEEPSEEK_BASE_URL:https://api.deepseek.com}
+        model: deepseek-flash
+        temperature: 0.1
+        thinking:
+          type: disabled
+    retry:
+      max-attempts: 1
+    tools:
+      limits:
+        max-total-tool-calls: 4
+        max-calls-per-tool-default: 2

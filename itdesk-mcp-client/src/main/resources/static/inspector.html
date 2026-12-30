@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MCP 调试台 · IT 服务台</title>
+<link rel="stylesheet" href="/inspector.css">
+<script defer src="/inspector.js"></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <symbol id="ticket" viewBox="0 0 24 24"><path d="M3 5h18v5a2 2 0 0 0 0 4v5H3v-5a2 2 0 0 0 0-4zM15 5v2m0 4v2m0 4v2"/></symbol>
+  <symbol id="refresh" viewBox="0 0 24 24"><path d="M20 10a8 8 0 1 0-1 7M20 4v6h-6"/></symbol>
+  <symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></symbol>
+  <symbol id="list" viewBox="0 0 24 24"><path d="M8 5h13M8 12h13M8 19h13M3 5h.5M3 12h.5M3 19h.5"/></symbol>
+  <symbol id="edit" viewBox="0 0 24 24"><path d="m4 16-1 5 5-1L21 7l-4-4ZM14 6l4 4"/></symbol>
+  <symbol id="book" viewBox="0 0 24 24"><path d="M4 20V4Q4 2 7 2h13v16H7q-3 0-3 2t3 2h13M9 7h6"/></symbol>
+  <symbol id="chat" viewBox="0 0 24 24"><path d="M3 4h18v14H9l-6 4ZM7 9h10M7 13h6"/></symbol>
+</svg>
+<header>
+ <div class="wrap top">
+  <a class="brand" href="/"><svg aria-hidden="true"><use href="#ticket"/></svg>IT 服务台</a>
+  <span class="slash">/</span><h1>MCP 调试台</h1>
+  <div class="account"><span id="user"></span><a href="/">返回服务台</a></div>
+ </div>
+</header>
+<main class="wrap">
+ <div class="connection">
+  <strong id="server">工单服务</strong><span id="state" role="status">连接中</span>
+  <button id="reload"><svg aria-hidden="true"><use href="#refresh"/></svg>刷新连接</button>
+ </div>
+ <p id="error" role="alert" hidden></p>
+ <div class="workbench" hidden>
+  <aside>
+   <nav aria-label="调试类型">
+    <button data-kind="tools">工具 <small></small></button>
+    <button data-kind="resources">资源 <small></small></button>
+    <button data-kind="prompts">提示词 <small></small></button>
+   </nav>
+   <div id="catalog"></div>
+  </aside>
+  <section class="details">
+   <form id="run">
+    <div class="title"><h2 id="title"></h2><span id="hint"></span></div>
+    <p id="description"></p>
+    <div class="actions"><div id="fields"></div>
+     <button type="submit" class="primary"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3v14l12-7Z"/></svg><span id="action"></span></button>
+    </div>
+    <details id="schema"><summary>查看参数定义</summary><pre></pre></details>
+   </form>
+   <div class="out"><h3>调用记录</h3><span id="status" role="status"></span><span id="duration"></span></div>
+   <div class="io">
+    <section><div class="bar"><b>请求参数</b><code id="method"></code></div><pre id="request"></pre></section>
+    <section><div class="bar"><b>执行结果</b><button id="raw" hidden>原始响应</button></div><pre id="result" aria-live="polite"></pre></section>
+   </div>
+  </section>
+ </div>
+</main>
+</body>
+</html>
