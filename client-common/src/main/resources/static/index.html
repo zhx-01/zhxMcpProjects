@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>工单助手</title><link rel="stylesheet" href="/desk.css"><script defer src="/desk.js"></script>
+</head>
+<body>
+<header>
+ <div class="brand">
+ <svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true">
+  <rect width="36" height="36" rx="10" fill="currentColor"/>
+  <path d="M7 11H29V15C25 15 25 21 29 21V25H7V21C11 21 11 15 7 15Z" fill="none" stroke="white" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M20 12V25" stroke="white" stroke-dasharray="2 2" stroke-width="2"/>
+ </svg>
+ <strong id="brand">企业工单</strong></div>
+ <span id="mode"></span><div class="space"></div>
+ <a id="inspect" href="/inspector.html" target="_blank" rel="noopener" hidden>MCP 调试</a>
+ <a id="other" target="_blank" rel="noopener"></a>
+ <b id="user"></b><form action="/logout" method="post"><input id="csrf" type="hidden" name="_csrf">
+ <button id="logout">退出</button></form>
+</header>
+<main>
+ <section class="workspace">
+  <nav><button class="selected" id="chat">工单对话</button><button id="mine">我的工单</button><i class="space"></i><button id="reset">＋ 新对话</button></nav>
+  <div id="thread" aria-live="polite"></div>
+  <form id="composer">
+   <div id="examples"><button type="button" data-action="sample">SSO 建单</button><button type="button" data-action="find">查 IT-1001</button><button type="button" data-action="sso">追踪 SSO 工单</button></div>
+   <div id="box"><textarea id="msg" rows="2" aria-label="问题" placeholder="输入工单号或选择上方样例，按回车发送" maxlength="500" required></textarea>
+    <button class="primary" id="send" disabled>发送 ↑</button></div>
+   <small id="tip"></small>
+  </form>
+ </section>
+ <aside>
+  <section class="connection"><h2>工单服务 <button id="refresh">刷新</button></h2>
+   <div class="server"><code id="server">ticket-service</code><span id="state">连接中</span></div>
+   <div class="protocol">Streamable HTTP　/ mcp</div>
+   <h3>可用工具 <span id="count"></span></h3>
+   <div id="tools"></div>
+  </section>
+  <section class="trace"><h2>调用过程</h2><div id="trace">发送问题后，这里会显示工具的输入和返回值。</div></section>
+ </aside>
+</main>
+</body></html>

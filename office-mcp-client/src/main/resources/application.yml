@@ -1,0 +1,15 @@
+spring:
+  application:
+    name: office-mcp-client
+  config:
+    import: classpath:shared.yml
+server:
+  address: 127.0.0.1
+  port: 8092
+  servlet:
+    session:
+      cookie:
+        # 同一域名不同端口也会共享同名 Cookie。
+        name: OFFICESESSION
+desk:
+  app: office
